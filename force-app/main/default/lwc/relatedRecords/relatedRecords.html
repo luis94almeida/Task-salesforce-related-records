@@ -1,0 +1,65 @@
+<template>
+    <lightning-card title="Related Records" icon-name="standard:record">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+
+            <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-combobox
+                        label="Status"
+                        value={selectedStatus}
+                        options={statusOptions}
+                        onchange={handleStatusChange}>
+                    </lightning-combobox>
+                </div>
+            </div>
+
+            <template lwc:if={errorMessage}>
+                <div class="slds-text-color_error slds-m-bottom_small" role="alert">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template lwc:if={isLoading}>
+                <lightning-spinner
+                    alternative-text="A carregar registos"
+                    size="medium">
+                </lightning-spinner>
+            </template>
+
+            <lightning-datatable
+                key-field="recordId"
+                data={records}
+                columns={columns}
+                sorted-by={sortByField}
+                sorted-direction={datatableSortDirection}
+                onsort={handleSort}
+                hide-checkbox-column>
+            </lightning-datatable>
+
+            <div class="slds-grid slds-grid_align-spread slds-m-top_medium">
+                <div>
+                    <span class="slds-text-body_small">
+                        Records on this page: {recordCount}
+                    </span>
+                </div>
+
+                <div>
+                    <lightning-button
+                        label="Anterior"
+                        onclick={handlePrevious}
+                        disabled={isPreviousDisabled}
+                        class="slds-m-right_small">
+                    </lightning-button>
+
+                    <lightning-button
+                        label="Seguinte"
+                        variant="brand"
+                        onclick={handleNext}
+                        disabled={isNextDisabled}>
+                    </lightning-button>
+                </div>
+            </div>
+
+        </div>
+    </lightning-card>
+</template>
